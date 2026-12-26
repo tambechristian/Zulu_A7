@@ -1,2 +1,0 @@
-open connections 0 on 0 nets
-

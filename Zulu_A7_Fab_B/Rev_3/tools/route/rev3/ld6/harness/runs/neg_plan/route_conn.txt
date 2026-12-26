@@ -1,2 +1,0 @@
-open connections 1 on 1 nets
-FT-RXTX-LED 1
