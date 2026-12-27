@@ -55,6 +55,16 @@ pin locations and drive settings but no board-specific SDRAM I/O delay
 constraints. Simulation and internal FPGA timing are not substitutes for
 these checks.
 
+**Older bitstreams contain the previous SDRAM controller.** The existing
+bitstreams of `zulu_linux.xpr`, `zulu_linux_fast.xpr`, `build\linux_icache_hw`
+and `build\linux_sparse_sd` predate the read-timing correction described
+below. They capture read data one clock (20 ns) late, after the data window
+the SDRAM data sheet guarantees. The original board has booted Linux with this
+controller, probably because the undriven bus held its last level; that has
+not been measured. Rebuilding picks up the corrected controller, but
+`zulu_linux.xpr`, `zulu_linux_fast.xpr` and `zulu_linux_rev4.xpr` have no SDRAM
+timing constraints, so a rebuild does not check this timing.
+
 ### Registered SDRAM output experiment
 
 The shared controller now registers SDRAM command, address, data and
@@ -113,8 +123,20 @@ diagnosed.
 
 These are not electrical or timing sign-off. The exploratory constraints are
 not validated board timing bounds, and the original board's modeled SDRAM
-undershoot remains unresolved. Do not program these experimental images until
-the board's electrical and timing behavior has been validated.
+undershoot remains unresolved. None of these images has been run on hardware.
+Until the board's electrical and timing behavior has been validated, the only
+permitted use is this bench test on the original HDI board:
+
+- Load `zulu_linux_sdram_io_fast_experimental.bit` over JTAG only. Do not
+  write it to the configuration flash; a power cycle then removes it.
+- Use a `LINUX.BIN` that has already reached the login prompt on that board.
+- If it fails, `build\linux_icache_hw` may be loaded the same way for
+  comparison: it has the instruction cache with the previous controller.
+- Do not load `linux_sdram_io_grade1`. It is built for a -1 part, and Vivado
+  does not prevent loading it into the board's -2 part.
+
+A successful boot does not prove timing margin: images with the previous
+controller also booted. Follow it with a long memory test under Linux.
 
 The timing and electrical studies below describe the **original HDI board**,
 not the no-Pmod Rev 4 board. At the previous 100 MHz setting, a Vivado route had worst internal
@@ -937,7 +959,8 @@ accelerated. DMA and external-master coherence have not been verified.
 
 Even when the experimental bitstream meets its constrained internal timing,
 the XDC lacks board-specific SDRAM input and output delays. SDRAM electrical
-behavior and signal integrity are also not signed off. Do not treat this
+behavior and signal integrity are also not signed off. Apart from the JTAG-only
+comparison described under "Registered SDRAM output experiment", do not treat this
 experimental build as hardware-ready or program the board until those
 requirements are validated.
 
