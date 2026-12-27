@@ -2,7 +2,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanc
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
 | Date         : Sat Dec 26 20:11:24 2026
-| Host         : Christian-Zbook running 64-bit major release  (build 9200)
+| Host         : (removed) running 64-bit major release  (build 9200)
 | Command      : report_timing -from [get_ports {sdram_dq[*]}] -delay_type min -nworst 2 -max_paths 64 -file D:/Documents/Electronics/Zulu_A7/SoC/vivado/RV32IMAC_ZuluA7/build/linux_sdram_io_fast/sdram_read_min.rpt
 | Design       : zulu_a7_linux_top
 | Device       : 7a35t-cpg236
